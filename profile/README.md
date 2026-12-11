@@ -1,4 +1,4 @@
-# 🚀 Welcome to Ctrl+Alt+Defeat
+# 🚀 Welcome to vexora team 
 
 *Building our way out of tutorial hell, one project at a time.*
 
