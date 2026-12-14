@@ -14,32 +14,6 @@ const PROJECTS = [
       "Interactive quiz project built collaboratively as part of our hands-on development journey. Designed with a clean structure and focused user experience.",
     link: "#",
   },
-  {
-    id: "project-two",
-    title: "Project Two",
-    status: "In Progress",
-    badgeClass: "bg-blue-50 text-blue-700 border border-blue-200",
-    bannerClass: "bg-zinc-50 text-zinc-800 border-b border-zinc-100",
-    tags: ["TypeScript", "Node.js"],
-    summary:
-      "Replace this card with your next completed web or full-stack application.",
-    details:
-      "Upcoming full-stack web build focusing on clean API design, type safety, and structured interfaces.",
-    link: "#",
-  },
-  {
-    id: "project-three",
-    title: "Project Three",
-    status: "Experimental",
-    badgeClass: "bg-zinc-100 text-zinc-800 border border-zinc-300",
-    bannerClass: "bg-blue-900 text-white",
-    tags: ["Full-Stack", "Python / Web"],
-    summary:
-      "Showcase experimental builds, tools, or prototypes created by the team.",
-    details:
-      "Experimental build and prototype created to explore new tools, backend workflows, and practical solutions.",
-    link: "#",
-  },
 ];
 
 const TEAM_MEMBERS = [
