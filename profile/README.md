@@ -9,7 +9,7 @@
 Our core mission is continuous improvement through execution. We challenge ourselves to regularly brainstorm, develop, and present complete software projects. By constantly building and deploying new applications, we are expanding our knowledge across different tech stacks, refining our development workflows, and pushing our limits as software engineers.
 
 ## 👥 The Team
-Currently, our organization consists of our core duo. We collaborate closely, learn from each other, and tackle project builds side by side.
+We’re a growing team of developers who learn from each other by building projects together. We welcome people who want to learn, collaborate, and contribute.
 
 | Name | Link |
 | :--- | :--- |

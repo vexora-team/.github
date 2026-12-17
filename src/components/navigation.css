@@ -60,3 +60,9 @@
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
+
+@media (48rem <= width < 56rem) {
+  .nav-tabs .nav-link {
+    padding-inline: 0.45rem;
+  }
+}

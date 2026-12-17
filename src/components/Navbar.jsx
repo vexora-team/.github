@@ -1,4 +1,6 @@
+import { FiMail } from "react-icons/fi";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { navItems } from "../data/navigation";
 import VexoraLogoMark from "./VexoraLogoMark";
 
 export default function Navbar() {
@@ -69,13 +71,6 @@ export default function Navbar() {
     };
   }, []);
 
-  const navItems = [
-    { href: "#about", id: "about", label: "About" },
-    { href: "#tech", id: "tech", label: "Tech Stack" },
-    { href: "#projects", id: "projects", label: "Projects" },
-    { href: "#team", id: "team", label: "Team" },
-  ];
-
   return (
     <nav className="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-zinc-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -103,10 +98,12 @@ export default function Navbar() {
                 activeSection === item.id ? "highlighted" : ""
               }`}
             >
-              <span aria-hidden="true" className="invisible block h-0 font-semibold">
+              <span>
+                <span aria-hidden="true" className="invisible block h-0 font-semibold">
+                  {item.label}
+                </span>
                 {item.label}
               </span>
-              {item.label}
             </a>
           ))}
         </div>
@@ -114,9 +111,9 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <a
             href="#contact"
-            className="hidden sm:inline-block px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition shadow-md shadow-blue-600/10"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition shadow-md shadow-blue-600/10"
           >
-            Let&apos;s Talk
+            <FiMail aria-hidden="true" size={16} /> Let&apos;s Talk
           </a>
 
           <button
@@ -178,9 +175,9 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="block w-full text-center px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition"
+              className="flex items-center justify-center gap-2 w-full text-center px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition"
             >
-              Let&apos;s Talk
+              <FiMail aria-hidden="true" size={16} /> Let&apos;s Talk
             </a>
           </div>
         </div>

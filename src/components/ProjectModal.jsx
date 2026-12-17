@@ -1,3 +1,5 @@
+import { FaGithub } from "react-icons/fa6";
+import { FiExternalLink } from "react-icons/fi";
 import { useEffect } from "react";
 
 export default function ProjectModal({ project, onClose }) {
@@ -74,7 +76,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         )}
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-zinc-200">
           <button
             type="button"
             onClick={onClose}
@@ -89,9 +91,13 @@ export default function ProjectModal({ project, onClose }) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition"
               >
-                {type === "github" ? "Open Repository" : "Live Demo"} &rarr;
+                {type === "github" ? (
+                  <><FaGithub aria-hidden="true" size={16} /> Open Repository</>
+                ) : (
+                  <><FiExternalLink aria-hidden="true" size={16} /> Live Demo</>
+                )}
               </a>
             ) : null
           )}

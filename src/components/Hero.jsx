@@ -1,3 +1,4 @@
+import { FiFolder, FiUsers } from "react-icons/fi";
 import { useEffect, useState } from "react";
 
 const phrase = "by building projects.";
@@ -67,14 +68,16 @@ export default function Hero() {
         <div className="reveal flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#projects"
-            className="motion-button w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-600/15"
+            className="motion-button inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-600/15"
           >
+            <FiFolder aria-hidden="true" size={18} />
             Explore Our Projects
           </a>
           <a
             href="#team"
-            className="motion-button w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-zinc-900 font-semibold border border-zinc-200 hover:border-blue-600 hover:text-blue-600 transition"
+            className="motion-button inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-zinc-900 font-semibold border border-zinc-200 hover:border-blue-600 hover:text-blue-600 transition"
           >
+            <FiUsers aria-hidden="true" size={18} />
             Meet the Team
           </a>
         </div>

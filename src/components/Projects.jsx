@@ -1,3 +1,4 @@
+import { FiArrowRight } from "react-icons/fi";
 import { useState } from "react";
 import { projects } from "../data/projects";
 import ProjectModal from "./ProjectModal";
@@ -64,8 +65,8 @@ export default function Projects() {
                   <p className="text-zinc-600 text-sm mb-4">
                     {project.summary}
                   </p>
-                  <span className="inline-block text-sm font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">
-                    View Details &rarr;
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">
+                    View Details <FiArrowRight aria-hidden="true" />
                   </span>
                 </div>
               </div>

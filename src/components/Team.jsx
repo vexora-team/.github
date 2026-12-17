@@ -1,3 +1,4 @@
+import { FaGithub } from "react-icons/fa6";
 import { teamMembers } from "../data/team";
 
 const avatarColors = ["bg-blue-600 text-white", "bg-zinc-900 text-white", "bg-blue-900 text-white"];
@@ -50,9 +51,10 @@ export default function Team() {
                 href={member.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block text-sm font-semibold text-zinc-900 hover:text-blue-600 transition"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-blue-600 transition"
               >
-                GitHub Profile &rarr;
+                <FaGithub aria-hidden="true" size={17} />
+                GitHub Profile
               </a>
             </div>
           ))}
