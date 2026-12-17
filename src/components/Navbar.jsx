@@ -1,9 +1,30 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import VexoraLogoMark from "./VexoraLogoMark";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+
+  const [preview, setPreview] = useState("");
+  const tabsRef = useRef(null);
+  const highlighted = preview || activeSection;
+
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    const link = tabs.querySelector(".highlighted");
+    if (!link) return;
+
+    function positionIndicator() {
+      tabs.style.setProperty("--tab-x", link.offsetLeft + "px");
+      tabs.style.setProperty("--tab-width", link.offsetWidth + "px");
+    }
+
+    positionIndicator();
+    const observer = new ResizeObserver(positionIndicator);
+    observer.observe(tabs);
+    observer.observe(link);
+    return () => observer.disconnect();
+  }, [highlighted]);
 
   useEffect(() => {
     const trackedTargets = document.querySelectorAll("section[id], footer[id]");
@@ -16,7 +37,7 @@ export default function Navbar() {
         document.documentElement.scrollHeight - 40;
 
       if (nearBottom) {
-        currentId = "contact";
+        currentId = window.location.hash === "#team" ? "team" : "contact";
       } else {
         trackedTargets.forEach((target) => {
           const top = target.offsetTop;
@@ -30,11 +51,15 @@ export default function Navbar() {
     }
 
     window.addEventListener("scroll", updateActiveNav);
+    window.addEventListener("resize", updateActiveNav);
+    window.addEventListener("hashchange", updateActiveNav);
     window.addEventListener("load", updateActiveNav);
     updateActiveNav();
 
     return () => {
       window.removeEventListener("scroll", updateActiveNav);
+      window.removeEventListener("resize", updateActiveNav);
+      window.removeEventListener("hashchange", updateActiveNav);
       window.removeEventListener("load", updateActiveNav);
     };
   }, []);
@@ -59,15 +84,29 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-2 text-sm font-medium text-zinc-600">
+        <div
+          ref={tabsRef}
+          className="nav-tabs relative hidden md:flex items-center gap-2 text-sm font-medium text-zinc-600"
+          onMouseLeave={() => setPreview("")}
+        >
+          <span aria-hidden="true" className="nav-indicator" />
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className={`nav-link hover:text-blue-600 ${
-                activeSection === item.id ? "active" : ""
+              aria-current={activeSection === item.id ? "location" : undefined}
+              onMouseEnter={() => setPreview(item.id)}
+              onFocus={(event) => {
+                if (event.target.matches(":focus-visible")) setPreview(item.id);
+              }}
+              onBlur={() => setPreview("")}
+              className={`nav-link relative ${
+                highlighted === item.id ? "highlighted" : ""
               }`}
             >
+              <span aria-hidden="true" className="invisible block h-0 font-semibold">
+                {item.label}
+              </span>
               {item.label}
             </a>
           ))}
