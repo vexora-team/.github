@@ -5,11 +5,36 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/index.css" />
   <title>Vexora</title>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- React replaces the skeleton on its first render. -->
+    <div role="status" class="motion-safe:animate-pulse">
+      <span class="sr-only">Loading Vexora…</span>
+      <div class="border-b border-zinc-200">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <div class="h-8 w-32 rounded-lg bg-zinc-200"></div>
+          <div class="hidden h-5 w-80 rounded bg-zinc-100 md:block"></div>
+          <div class="h-9 w-10 rounded-lg bg-blue-100 md:w-28"></div>
+        </div>
+      </div>
+      <div class="mx-auto flex max-w-4xl flex-col items-center px-4 pt-12 pb-16 sm:pt-20 sm:pb-24 md:pt-24">
+        <div class="mb-6 h-7 w-60 rounded-full bg-blue-50"></div>
+        <div class="mb-3 h-9 w-full rounded-lg bg-zinc-200 sm:h-14"></div>
+        <div class="mb-8 h-9 w-2/3 rounded-lg bg-blue-100 sm:h-14"></div>
+        <div class="mb-3 h-5 w-3/4 rounded bg-zinc-100"></div>
+        <div class="mb-3 h-5 w-2/3 rounded bg-zinc-100"></div>
+        <div class="mb-10 h-5 w-1/2 rounded bg-zinc-100"></div>
+        <div class="flex gap-4">
+          <div class="h-12 w-32 rounded-xl bg-blue-100"></div>
+          <div class="h-12 w-32 rounded-xl bg-zinc-100"></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

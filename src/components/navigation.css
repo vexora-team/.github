@@ -1,0 +1,12 @@
+.nav-link {
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+.nav-link.active {
+  color: #2563EB;
+  background-color: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.3);
+  font-weight: 600;
+}
