@@ -16,9 +16,9 @@ export default function ProjectModal({ project, onClose }) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-lg rounded-2xl bg-white border border-zinc-200 p-6 shadow-2xl">
+      <div className="modal-panel max-h-full w-full max-w-lg overflow-y-auto rounded-2xl bg-white border border-zinc-200 p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <span className="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-200 mb-2">
@@ -64,6 +64,15 @@ export default function ProjectModal({ project, onClose }) {
         <p className="text-zinc-600 text-sm leading-relaxed mb-6">
           {project.description}
         </p>
+
+        {project.learningFocus && (
+          <div className="mb-6">
+            <h4 className="text-sm font-semibold text-zinc-900">Learning Focus</h4>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-600">
+              {project.learningFocus}
+            </p>
+          </div>
+        )}
 
         <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200">
           <button

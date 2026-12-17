@@ -47,3 +47,16 @@
     transition: none;
   }
 }
+
+@media (hover: hover) {
+  .nav-link:not([aria-current]):hover {
+    color: #1e40af;
+    border-color: rgb(37 99 235 / 14%);
+    background-color: rgb(37 99 235 / 4%);
+  }
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

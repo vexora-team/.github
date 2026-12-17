@@ -4,15 +4,15 @@ const avatarColors = ["bg-blue-600 text-white", "bg-zinc-900 text-white", "bg-bl
 
 export default function Team() {
   return (
-    <section id="team" className="scroll-mt-16 py-16 sm:py-20 px-4 sm:px-6 bg-white">
-      <div className="max-w-6xl mx-auto text-center reveal">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-blue-600 mb-2">
+    <section id="team" className="scroll-mt-16 py-16 sm:py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto text-center">
+        <h2 className="reveal floating-label text-sm font-bold uppercase tracking-wider text-blue-600 mb-2">
           Builders &amp; Contributors
         </h2>
-        <h3 className="text-2xl sm:text-3xl font-bold text-zinc-900 mb-4">
+        <h3 className="reveal text-2xl sm:text-3xl font-bold text-zinc-900 mb-4">
           Meet the Team
         </h3>
-        <p className="text-zinc-600 max-w-xl mx-auto mb-12">
+        <p className="reveal text-zinc-600 max-w-xl mx-auto mb-12">
           Collaborating across frontend and backend to build, learn, and ship
           real software.
         </p>
@@ -21,7 +21,7 @@ export default function Team() {
           {teamMembers.map((member, index) => (
             <div
               key={member.id}
-              className={`p-6 bg-[#FAFAFA] rounded-2xl border border-zinc-200 hover:border-blue-500 shadow-sm hover:shadow-md transition duration-300 ${
+              className={`reveal motion-card p-6 bg-[#FAFAFA] rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition duration-300 ${
                 index === 2 ? "sm:col-span-2 lg:col-span-1" : ""
               }`}
             >

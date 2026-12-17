@@ -1,0 +1,33 @@
+.scroll-background {
+  --scroll: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #e5edfc;
+}
+
+.ambient-light {
+  position: absolute;
+  inset: -20% -10%;
+  background:
+    radial-gradient(ellipse 35% 32% at 8% 33%, #599dfb80, transparent),
+    radial-gradient(ellipse 32% 36% at 95% 65%, #818cf87a, transparent),
+    radial-gradient(ellipse 24% 26% at 25% 95%, #70c5fa85, transparent);
+  transform: translate3d(calc(var(--scroll) * 6vw), calc(var(--scroll) * -26vh), 0);
+}
+
+.depth-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, #000, #0003 36%, #0003 64%, #000);
+}
+
+@media (max-width: 640px) {
+  .depth-grid {
+    opacity: 0.65;
+  }
+}

@@ -5,9 +5,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
-  const [preview, setPreview] = useState("");
   const tabsRef = useRef(null);
-  const highlighted = preview || activeSection;
 
   useLayoutEffect(() => {
     const tabs = tabsRef.current;
@@ -20,14 +18,21 @@ export default function Navbar() {
     }
 
     positionIndicator();
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(positionIndicator);
     observer.observe(tabs);
     observer.observe(link);
     return () => observer.disconnect();
-  }, [highlighted]);
+  }, [activeSection]);
 
   useEffect(() => {
     const trackedTargets = document.querySelectorAll("section[id], footer[id]");
+
+    // The initial fragment can arrive before React mounts the sections.
+    const initialTarget = document.getElementById(window.location.hash.slice(1));
+    if (initialTarget && window.scrollY === 0) {
+      initialTarget.scrollIntoView({ behavior: "instant" });
+    }
 
     function updateActiveNav() {
       let currentId = "";
@@ -87,7 +92,6 @@ export default function Navbar() {
         <div
           ref={tabsRef}
           className="nav-tabs relative hidden md:flex items-center gap-2 text-sm font-medium text-zinc-600"
-          onMouseLeave={() => setPreview("")}
         >
           <span aria-hidden="true" className="nav-indicator" />
           {navItems.map((item) => (
@@ -95,13 +99,8 @@ export default function Navbar() {
               key={item.id}
               href={item.href}
               aria-current={activeSection === item.id ? "location" : undefined}
-              onMouseEnter={() => setPreview(item.id)}
-              onFocus={(event) => {
-                if (event.target.matches(":focus-visible")) setPreview(item.id);
-              }}
-              onBlur={() => setPreview("")}
               className={`nav-link relative ${
-                highlighted === item.id ? "highlighted" : ""
+                activeSection === item.id ? "highlighted" : ""
               }`}
             >
               <span aria-hidden="true" className="invisible block h-0 font-semibold">
@@ -124,6 +123,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
             className="md:hidden p-2 rounded-lg text-zinc-800 hover:bg-zinc-100 transition"
           >
             {!mobileMenuOpen ? (
@@ -160,12 +160,13 @@ export default function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-zinc-200 px-6 py-4 space-y-2">
+        <div className="nav-menu md:hidden bg-white border-b border-zinc-200 px-6 py-4 space-y-2">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
+              aria-current={activeSection === item.id ? "location" : undefined}
               className={`nav-link block text-sm font-medium text-zinc-700 ${
                 activeSection === item.id ? "active" : ""
               }`}

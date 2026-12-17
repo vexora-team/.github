@@ -5,9 +5,10 @@ export const projects = [
     status: "Completed",
     category: "Web / App",
     summary:
-      "Interactive quiz project built collaboratively as part of our hands-on development journey.",
+      "An interactive quiz app built together to practice full-stack development.",
     description:
-      "Interactive quiz project built collaboratively as part of our hands-on development journey. Designed with a clean structure and focused user experience.",
+      "A team-built interactive quiz application with a separate frontend and backend.",
+    learningFocus: "Practice connecting a quiz interface to a backend.",
     technologies: [],
     image: null,
     links: { github: null, demo: null },

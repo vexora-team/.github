@@ -1,38 +1,79 @@
+import { useEffect, useState } from "react";
+
+const phrase = "by building projects.";
+
+function TypedLine() {
+  const [text, setText] = useState(phrase);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+
+    function start() {
+      clearTimeout(timer);
+      setText(phrase);
+      if (motion.matches) return;
+
+      let length = phrase.length;
+      let deleting = true;
+      function tick() {
+        length += deleting ? -1 : 1;
+        setText(phrase.slice(0, length));
+        if (length === 0 || length === phrase.length) {
+          deleting = !deleting;
+          timer = setTimeout(tick, length ? 4800 : 300);
+        } else {
+          timer = setTimeout(tick, deleting ? 42 : 85);
+        }
+      }
+      timer = setTimeout(tick, 2800);
+    }
+
+    start();
+    motion.addEventListener("change", start);
+    return () => {
+      clearTimeout(timer);
+      motion.removeEventListener("change", start);
+    };
+  }, []);
+
+  return (
+    <span className="grid">
+      <span className="col-start-1 row-start-1 opacity-0">{phrase}</span>
+      <span aria-hidden="true" className="typed-line col-start-1 row-start-1 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+        {text}
+      </span>
+    </span>
+  );
+}
+
 export default function Hero() {
   return (
     <section
       id="home"
-      className="pt-28 pb-16 sm:pt-36 sm:pb-24 md:pt-40 md:pb-24 px-4 sm:px-6 bg-white"
+      className="pt-28 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6"
     >
-      <div className="max-w-4xl mx-auto text-center reveal">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-6">
-          <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-          Vision + Aura in Every Line of Code
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-900 leading-tight mb-6">
-          Building Modern Web Solutions with{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-            Vision &amp; Precision.
-          </span>
+      <div className="max-w-4xl mx-auto text-center">
+        <h1 className="reveal text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-900 leading-tight mb-6">
+          We learn with AI{" "}
+          <TypedLine />
         </h1>
 
-        <p className="text-base sm:text-lg md:text-xl text-zinc-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-          We are <strong className="text-zinc-900 font-bold">Vexora</strong> — a
-          collaborative team of builders crafting clean frontend interfaces and
-          reliable backend systems by learning through real projects.
+        <p className="reveal text-base sm:text-lg md:text-xl text-zinc-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+          We’re Vexora, a team studying software development together. We use
+          AI to explore how code works and put what we learn into practice.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="reveal flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#projects"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-600/15"
+            className="motion-button w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-600/15"
           >
-            Explore Our Work
+            Explore Our Projects
           </a>
           <a
             href="#team"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-zinc-900 font-semibold border border-zinc-200 hover:border-blue-600 hover:text-blue-600 transition"
+            className="motion-button w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-zinc-900 font-semibold border border-zinc-200 hover:border-blue-600 hover:text-blue-600 transition"
           >
             Meet the Team
           </a>

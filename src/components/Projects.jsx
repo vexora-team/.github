@@ -9,20 +9,17 @@ export default function Projects() {
     <>
       <section
         id="projects"
-        className="scroll-mt-16 py-16 sm:py-20 bg-[#FAFAFA] border-y border-zinc-200 px-4 sm:px-6"
+        className="scroll-mt-16 py-16 sm:py-20 bg-blue-50/35 border-y border-blue-100/70 px-4 sm:px-6"
       >
-        <div className="max-w-6xl mx-auto reveal">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="max-w-6xl mx-auto">
+          <div className="reveal flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-blue-600 mb-2">
-                Selected Work
+              <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900">
+                Learning Projects
               </h2>
-              <h3 className="text-2xl sm:text-3xl font-bold text-zinc-900">
-                Projects &amp; Builds
-              </h3>
             </div>
-            <p className="text-zinc-500 text-sm mt-2 md:mt-0">
-              Click any card to view details or update links anytime.
+            <p className="text-zinc-700 text-sm mt-2 md:mt-0">
+              Open a project to see what we built and what we set out to learn.
             </p>
           </div>
 
@@ -39,7 +36,7 @@ export default function Projects() {
                     setSelectedProject(project);
                   }
                 }}
-                className={`project-card group cursor-pointer rounded-2xl border border-zinc-200 hover:border-blue-500 overflow-hidden bg-white hover:shadow-xl hover:shadow-blue-600/5 transition duration-300 ${
+                className={`reveal motion-card project-card group cursor-pointer rounded-2xl border border-zinc-200 overflow-hidden bg-white hover:shadow-xl hover:shadow-blue-600/5 transition duration-300 ${
                   index === 2 ? "sm:col-span-2 lg:col-span-1" : ""
                 }`}
               >
